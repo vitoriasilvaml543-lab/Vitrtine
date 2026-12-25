@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meus Produtos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f6f7fb;
+    color: #1f2937;
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    text-align: center;
+    padding: 64px 20px 56px;
+  }
+  header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
+  header p { font-size: 1.1rem; opacity: .92; max-width: 620px; margin: 0 auto; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .section-title {
+    text-align: center;
+    font-size: 1.6rem;
+    margin: 56px 0 8px;
+  }
+  .section-sub {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 32px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    padding-bottom: 24px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.1); }
+  .badge {
+    align-self: flex-start;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .card p { color: #4b5563; font-size: .95rem; flex-grow: 1; margin-bottom: 16px; }
+  .price { font-size: 1.4rem; font-weight: 700; color: #111827; margin-bottom: 14px; }
+  .btn {
+    display: block;
+    text-align: center;
+    background: #4f46e5;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 16px;
+    border-radius: 10px;
+    transition: background .2s;
+  }
+  .btn:hover { background: #4338ca; }
+  .cta-final {
+    background: #111827;
+    color: #fff;
+    text-align: center;
+    border-radius: 20px;
+    padding: 48px 24px;
+    margin: 56px 0;
+  }
+  .cta-final h2 { font-size: 1.6rem; margin-bottom: 10px; }
+  .cta-final p { opacity: .85; margin-bottom: 24px; }
+  .btn-light {
+    display: inline-block;
+    background: #fff;
+    color: #111827;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 10px;
+  }
+  footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: .85rem;
+    padding: 24px 20px 40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Produtos que vão facilitar a sua vida</h1>
+    <p>Escolha o que faz mais sentido para você e garanta o seu agora. Veja abaixo os detalhes de cada produto.</p>
+  </div>
+</header>
+
+<main class="container">
+  <h2 class="section-title">Conheça os produtos</h2>
+  <p class="section-sub">Clique em um produto para ver a oferta completa e comprar com segurança.</p>
+
+  <section class="grid" id="products"></section>
+
+  <div class="cta-final">
+    <h2>Não sabe qual escolher?</h2>
+    <p>Fale comigo e eu ajudo você a encontrar a melhor opção para o seu caso.</p>
+    <a class="btn-light" href="#" id="cta-link">Quero ajuda para escolher</a>
+  </div>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  /* ==========================================================
+     EDITE AQUI: troque os textos e os links pelos seus produtos.
+     "link" é o seu link de compra (ex.: Hotmart, Kiwify, Eduzz,
+     Mercado Pago, Shopify, etc.).
+     ========================================================== */
+  const PRODUCTS = [
+    {
+      badge: "Mais vendido",
+      name: "Nome do Produto 1",
+      description: "Descreva em 1 ou 2 frases o que ele resolve para o cliente e o resultado que ele vai obter.",
+      price: "R$ 97,00",
+      link: "https://seu-link-de-compra-1.com"
+    },
+    {
+      badge: "Novidade",
+      name: "Nome do Produto 2",
+      description: "Mostre o benefício principal. Ex.: economize tempo, ganhe clientes, aprenda em poucos dias.",
+      price: "R$ 149,00",
+      link: "https://seu-link-de-compra-2.com"
+    },
+    {
+      badge: "Oferta",
+      name: "Nome do Produto 3",
+      description: "Use uma frase curta que diga para quem é esse produto e por que vale a pena.",
+      price: "R$ 197,00",
+      link: "https://seu-link-de-compra-3.com"
+    }
+  ];
+
+  // Link do botão final (ex.: seu WhatsApp ou um produto principal)
+  const CTA_LINK = "https://seu-link-de-contato.com";
+
+  // Renderiza os produtos
+  const container = document.getElementById("products");
+  PRODUCTS.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = `
+      ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+      <h3></h3>
+      <p></p>
+      <div class="price"></div>
+      <a class="btn" target="_blank" rel="noopener"></a>
+    `;
+    card.querySelector("h3").textContent = p.name;
+    card.querySelector("p").textContent = p.description;
+    card.querySelector(".price").textContent = p.price;
+    const btn = card.querySelector(".btn");
+    btn.textContent = "Quero este produto";
+    btn.href = p.link;
+    container.appendChild(card);
+  });
+
+  document.getElementById("cta-link").href = CTA_LINK;
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
